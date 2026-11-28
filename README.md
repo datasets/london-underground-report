@@ -2,6 +2,7 @@
 
 London underground performance report - this dataset was scraped from [LondonData](https://data.london.gov.uk/) website.
 
+This is a frozen snapshot and is no longer updated: the London Datastore tube performance file (to 2019/20) has not been revised since 2020.
 
 ### Data
 
