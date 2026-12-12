@@ -1,7 +1,7 @@
 {
   "name": "london-underground-report",
-  "title": "London underground performance",
-  "description": "London Underground performance metrics, including key trends and lost customer hours.",
+  "title": "London Underground Performance",
+  "description": "Tube delays cost passengers 52 million hours in 2003/04; by 2012/13 that had more than halved, to 23 million, before climbing back above 30 million. Transport for London's four-weekly performance figures for the London Underground, 2003/04 to 2019/20, from the London Datastore.",
   "profile": "data-package",
   "licenses": [
     {
@@ -168,5 +168,96 @@
   "upkeep": {
     "mode": "frozen",
     "snapshot": "2026-03-04"
-  }
+  },
+  "views": [
+    {
+      "name": "lost-customer-hours-by-year",
+      "title": "Hours lost to Tube delays halved in a decade, then crept back up",
+      "description": "Lost customer hours: the extra time passengers spent on journeys because of delays, summed over the 13 four-week periods of each financial year. 2019/20 is left out because its last period was cut short by COVID-19.",
+      "resources": [
+        "lost-customers-hours"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "transform": [
+          {
+            "filter": "datum['Financial Year'] != '2019/20'"
+          },
+          {
+            "fold": [
+              "Period 1",
+              "Period 2",
+              "Period 3",
+              "Period 4",
+              "Period 5",
+              "Period 6",
+              "Period 7",
+              "Period 8",
+              "Period 9",
+              "Period 10",
+              "Period 11",
+              "Period 12",
+              "Period 13"
+            ],
+            "as": [
+              "period",
+              "hours"
+            ]
+          },
+          {
+            "calculate": "toNumber(datum.hours)/1e6",
+            "as": "hours_m"
+          },
+          {
+            "aggregate": [
+              {
+                "op": "sum",
+                "field": "hours_m",
+                "as": "total_m"
+              }
+            ],
+            "groupby": [
+              "Financial Year"
+            ]
+          }
+        ],
+        "mark": {
+          "type": "bar",
+          "color": "#111827"
+        },
+        "encoding": {
+          "x": {
+            "field": "Financial Year",
+            "type": "ordinal",
+            "axis": {
+              "title": "Financial year (April to March)",
+              "labelAngle": -45
+            }
+          },
+          "y": {
+            "field": "total_m",
+            "type": "quantitative",
+            "axis": {
+              "title": "Lost customer hours (millions)"
+            }
+          },
+          "tooltip": [
+            {
+              "field": "Financial Year",
+              "type": "ordinal",
+              "title": "Financial year"
+            },
+            {
+              "field": "total_m",
+              "type": "quantitative",
+              "format": ".1f",
+              "title": "Lost customer hours (millions)"
+            }
+          ]
+        }
+      }
+    }
+  ]
 }

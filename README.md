@@ -1,13 +1,12 @@
 <a className="gh-badge" href="https://datahub.io/core/london-underground-report"><img src="https://badgen.net/badge/icon/View%20on%20datahub.io/orange?icon=https://datahub.io/datahub-cube-badge-icon.svg&label&scale=1.25" alt="badge" /></a>
 
-London underground performance report - this dataset was scraped from [LondonData](https://data.london.gov.uk/) website.
+Tube delays cost passengers 52 million hours in 2003/04; by 2012/13 that had more than halved, to 23 million, before climbing back above 30 million. Transport for London's four-weekly performance figures for the London Underground, 2003/04 to 2019/20, from the London Datastore.
 
 This is a frozen snapshot and is no longer updated: the London Datastore tube performance file (to 2019/20) has not been revised since 2020.
 
 ### Data
 
-The data is given in two files key-trends, lost-customers-hours.
-⚠️⚠️⚠️ Latest Official Updated Data had been 2020 dataset is no longer updated. ⚠️⚠️⚠️
+The data is given in two files: `key-trends` (four-weekly performance from 2011/12) and `lost-customers-hours` (lost customer hours per four-week period from 2003/04). Source: [London Datastore](https://data.london.gov.uk/).
 
 
 ### Preparation

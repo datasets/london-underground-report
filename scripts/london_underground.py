@@ -1,7 +1,7 @@
 from dataflows import Flow, load, dump_to_path, PackageWrapper, printer
 
 def set_format_and_name(package: PackageWrapper):
-    package.pkg.descriptor['title'] = 'London underground performance'
+    package.pkg.descriptor['title'] = 'London Underground Performance'
     package.pkg.descriptor['name'] = 'london-underground-performance'
 
     # Change path and name for the resource:
