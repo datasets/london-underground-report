@@ -173,7 +173,7 @@
     {
       "name": "lost-customer-hours-by-year",
       "title": "Hours lost to Tube delays halved in a decade, then crept back up",
-      "description": "Lost customer hours: the extra time passengers spent on journeys because of delays, summed over the 13 four-week periods of each financial year. 2019/20 is left out because its last period was cut short by COVID-19.",
+      "description": "Lost customer hours: the extra time passengers spent on journeys because of delays, summed over the 13 four-week periods of each financial year. 2019/20 is left out because COVID-19 made its last period's estimate invalid.",
       "resources": [
         "lost-customers-hours"
       ],
